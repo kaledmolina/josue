@@ -2,7 +2,7 @@ FROM php:8.2-apache
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends unzip git \
-    && docker-php-ext-install pdo_mysql pdo_sqlite bcmath \
+    && docker-php-ext-install bcmath \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 
