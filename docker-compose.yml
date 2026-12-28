@@ -24,8 +24,6 @@ services:
       - .:/var/www
     ports:
       - "9000:9000"
-    depends_on:
-      - db
 
 # Opcional: Base de datos SQLite (en memoria o persistente)
 # db:
