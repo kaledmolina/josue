@@ -1,8 +1,8 @@
 FROM php:8.2-apache
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends unzip git \
-    && docker-php-ext-install bcmath \
+    && apt-get install -y --no-install-recommends unzip git libicu-dev libzip-dev \
+    && docker-php-ext-install intl zip bcmath \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 
