@@ -1,48 +1,36 @@
-version: '3.8'
-
 services:
-  app:
+  web:
     build: .
-    image: josue-laravel:latest
-    working_dir: /var/www
+    container_name: josue
+    restart: unless-stopped
+    command: sh -c "chown -R www-data:www-data storage bootstrap/cache && php artisan migrate --force && exec apache2-foreground"
     environment:
-      - APP_NAME=Laravel
-      - APP_ENV=${APP_ENV:-production}
-      - APP_KEY=${APP_KEY:-base64:}
-      - APP_DEBUG=${APP_DEBUG:-false}
-      - APP_URL=${APP_URL:-http://localhost}
-      - DB_CONNECTION=${DB_CONNECTION:-sqlite}
-      - DB_HOST=${DB_HOST:-}
-      - DB_PORT=${DB_PORT:-}
-      - DB_DATABASE=${DB_DATABASE:-}
-      - DB_USERNAME=${DB_USERNAME:-}
-      - DB_PASSWORD=${DB_PASSWORD:-}
-      - CACHE_STORE=${CACHE_STORE:-file}
-      - QUEUE_CONNECTION=${QUEUE_CONNECTION:-database}
-      - SESSION_DRIVER=${SESSION_DRIVER:-file}
+      APP_NAME: Josue
+      APP_ENV: production
+      APP_KEY: "base64:XVSrI5nAzkGg5eGzVjmk/qfgqLqJxk5vd+80jlf8FMo="
+      APP_DEBUG: "false"
+      APP_URL: "https://josue.molinaurieta.com"
+      APP_TIMEZONE: America/Bogota
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/www/storage/app/database.sqlite
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      LOG_CHANNEL: stderr
+      FILESYSTEM_DISK: local
     volumes:
-      - .:/var/www
-    ports:
-      - "9000:9000"
-
-# Opcional: Base de datos SQLite (en memoria o persistente)
-# db:
-#   image: sqlite
-#   volumes:
-#     - ./database:/database
-#   command: ["--memory", "1G"]
-
-# Opcional: Nginx reverso proxy
-# nginx:
-#   image: nginx:alpine
-#   ports:
-#     - "80:80"
-#   volumes:
-#     - ./public:/usr/share/nginx/html:ro
-#   depends_on:
-#     - app
+      - josue_storage:/var/www/storage
+    networks:
+      - server_apps
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 networks:
-  default:
-    external:
-      name: server_apps
+  server_apps:
+    external: true
+
+volumes:
+  josue_storage:
