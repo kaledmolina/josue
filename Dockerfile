@@ -4,7 +4,7 @@ FROM php:8.2-fpm-alpine AS base
 RUN apk add --no-cache \
     git \
     curl \
-    \
+\
 # Instalar extensiones PHP necesarias para Laravel
     && docker-php-ext-install pdo_mysql bcmath \
     && pecl install redis \
@@ -14,7 +14,7 @@ RUN apk add --no-cache \
 WORKDIR /var/www
 
 # Copiar composer y dependencias
-COPY composer.json composer-lock.lock ./
+COPY composer.json composer.lock ./
 RUN composer install --no-interaction --optimize-autoloader --no-dev
 
 # Copiar el código de la aplicación
